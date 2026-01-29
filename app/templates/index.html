@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Events</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">GitHub Webhook Events</h1>
+        <p class="subtitle">Auto-refreshes every 15 seconds.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Latest events</div>
+          <div id="status" class="status">Loading…</div>
+        </div>
+        <ul id="events" class="events"></ul>
+      </section>
+    </main>
+
+    <script>
+      const POLL_MS = 15000;
+
+      function renderEvent(e) {
+        const author = e.author || "unknown";
+        const fromBranch = e.from_branch || "";
+        const toBranch = e.to_branch || "";
+        const ts = e.timestamp_formatted || e.timestamp || "";
+
+        if (e.action === "PUSH") {
+          return `${author} pushed to ${toBranch} on ${ts}`;
+        }
+        if (e.action === "PULL_REQUEST") {
+          return `${author} submitted a pull request from ${fromBranch} to ${toBranch} on ${ts}`;
+        }
+        if (e.action === "MERGE") {
+          return `${author} merged branch ${fromBranch} to ${toBranch} on ${ts}`;
+        }
+        return "";
+      }
+
+      async function fetchEvents() {
+        const statusEl = document.getElementById("status");
+        const listEl = document.getElementById("events");
+
+        try {
+          statusEl.textContent = "Refreshing…";
+          const res = await fetch("/events?limit=50", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+
+          const events = Array.isArray(data.events) ? data.events : [];
+          listEl.innerHTML = "";
+
+          if (events.length === 0) {
+            const li = document.createElement("li");
+            li.className = "event empty";
+            li.textContent = "No events yet. Push or open a PR in action-repo.";
+            listEl.appendChild(li);
+          } else {
+            for (const e of events) {
+              const li = document.createElement("li");
+              li.className = "event";
+              li.textContent = renderEvent(e);
+              listEl.appendChild(li);
+            }
+          }
+
+          statusEl.textContent = "Up to date";
+        } catch (err) {
+          statusEl.textContent = "Error fetching events";
+        }
+      }
+
+      fetchEvents();
+      setInterval(fetchEvents, POLL_MS);
+    </script>
+  </body>
+</html>
+

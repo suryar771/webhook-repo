@@ -1,0 +1,90 @@
+/* Minimal, clean UI (no frameworks). */
+
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --text: #e8ecff;
+  --muted: #aab4e6;
+  --border: rgba(232, 236, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% 0%, #15204a 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(18, 26, 51, 0.75);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.events {
+  margin: 0;
+  padding: 10px 14px;
+  list-style: none;
+}
+
+.event {
+  padding: 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.35;
+  background: rgba(11, 16, 32, 0.5);
+}
+
+.event.empty {
+  color: var(--muted);
+}
